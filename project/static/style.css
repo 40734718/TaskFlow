@@ -1,0 +1,387 @@
+/* DARK MODE DEFAULT */
+body[data-theme="dark"] {
+    background-color: #121212 !important;
+    color: #ffffff !important;
+}
+
+/* LIGHT MODE */
+body[data-theme="light"] {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+
+/* Smooth fade-in page transition */
+body {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Container card design */
+.container {
+    background-color: #1e1e1e;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* Task card styling */
+.task-card {
+    background-color: #1b1b1b;
+    border-left: 5px solid #00e1ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 225, 255, 0.25);
+}
+
+/* Form input styles */
+input, select, textarea {
+    background-color: #0f0f0f !important;
+    color: #e4e4e4 !important;
+    border: 1px solid #333 !important;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #00e1ff !important;
+    box-shadow: 0 0 5px rgba(0, 225, 255, 0.6) !important;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #00e1ff;
+    border: none;
+    color: black;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background-color: #1affff;
+}
+
+.btn-danger {
+    background-color: #ff4d4d !important;
+    border: none;
+}
+
+.btn-danger:hover {
+    background-color: #ff6b6b !important;
+}
+
+/* Animated success pulse on completion */
+.completed-task {
+    animation: pulse 0.8s ease-out;
+    opacity: 0.65;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    40% { transform: scale(1.04); opacity: 0.85; }
+    100% { transform: scale(1); opacity: 0.65; }
+}
+
+/* Progress Bar */
+#progressContainer {
+    background: #333;
+    height: 16px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressFill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00e1ff, #00ffa6);
+    transition: width 0.4s ease-out;
+}
+
+/* Priority badges */
+.priority-badge {
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.priority-high {
+    background-color: #ff4d4d;
+    color: white;
+}
+
+.priority-medium {
+    background-color: #ffcc00;
+    color: black;
+}
+
+.priority-low {
+    background-color: #47ff8a;
+    color: black;
+}
+
+/* Drag & Drop ghost effect */
+.dragging {
+    opacity: 0.45;
+    transform: scale(0.98);
+}
+
+/* AI CHAT WIDGET */
+#aiChatButton {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: #00e1ff;
+    color: black;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,255,255,0.4);
+    z-index: 9999;
+    transition: 0.25s;
+}
+
+#aiChatButton:hover {
+    transform: scale(1.08);
+}
+
+#aiChatBox {
+    position: fixed;
+    bottom: 82px;
+    right: 18px;
+    width: 260px;
+    height: 340px;
+    background: rgba(0,0,0,0.9);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9999;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Hidden state */
+.ai-chat-hidden {
+    display: none;
+}
+
+/* Header */
+#aiChatHeader {
+    background: #00e1ff;
+    color: black;
+    padding: 8px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.aiCloseBtn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 0 6px;
+    color: black;
+}
+
+.aiCloseBtn:hover {
+    transform: scale(1.15);
+}
+
+/* Messages area */
+#aiChatMessages {
+    flex: 1;
+    padding: 8px;
+    overflow-y: auto;
+    font-size: 13px;
+}
+
+.aiUserMsg, .aiBotMsg {
+    padding: 6px 10px;
+    margin: 4px 0;
+    border-radius: 9px;
+    max-width: 85%;
+}
+
+.aiUserMsg {
+    background: #00e1ff;
+    color: black;
+    margin-left: auto;
+}
+
+.aiBotMsg {
+    background: #222;
+    border: 1px solid rgba(255,255,255,0.08);
+    color: white;
+}
+
+/* Input area */
+#aiChatInputArea {
+    padding: 7px;
+    background: #111;
+    display: flex;
+    gap: 4px;
+}
+
+#aiChatInput {
+    flex: 1;
+    padding: 6px;
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 6px;
+}
+
+#aiSendBtn {
+    background: #00e1ff;
+    color: black;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+#aiChatHeader * {
+    pointer-events: auto !important;
+}
+/*LIGHT MODE OVERRIDES (ENSURES REAL LIGHT THEME APPEARANCE) */
+
+body[data-theme="light"] {
+    background-color: #f2f2f2 !important;
+    color: #000 !important;
+}
+
+/* Main container (Your Tasks box) */
+body[data-theme="light"] .container {
+    background-color: #ffffff !important;
+    color: #000 !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+
+/* Input fields */
+body[data-theme="light"] input,
+body[data-theme="light"] select,
+body[data-theme="light"] textarea {
+    background-color: #ffffff !important;
+    color: #000 !important;
+    border: 1px solid #bbbbbb !important;
+}
+
+body[data-theme="light"] input:focus,
+body[data-theme="light"] select:focus,
+body[data-theme="light"] textarea:focus {
+    border-color: #00bcd4 !important;
+    box-shadow: 0 0 6px rgba(0, 188, 212, 0.6) !important;
+}
+
+/* Task cards */
+body[data-theme="light"] .task-card {
+    background-color: #fafafa !important;
+    border-left: 5px solid #00bcd4 !important;
+    color: #000 !important;
+    box-shadow: 0px 1px 4px rgba(0,0,0,0.15);
+}
+
+body[data-theme="light"] .task-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+}
+
+/* Dropdown filters & top filter bar */
+body[data-theme="light"] .filter-bar,
+body[data-theme="light"] .filter-container,
+body[data-theme="light"] .form-select {
+    background-color: #eaeaea !important;
+    color: #000 !important;
+}
+
+/* Priority badges */
+body[data-theme="light"] .priority-high {
+    background-color: #ff4d4d !important;
+}
+
+body[data-theme="light"] .priority-medium {
+    background-color: #ffcc00 !important;
+}
+
+body[data-theme="light"] .priority-low {
+    background-color: #47ff8a !important;
+}
+
+/* Upload box & buttons */
+body[data-theme="light"] .btn-primary {
+    background-color: #00bcd4 !important;
+    color: black !important;
+}
+
+body[data-theme="light"] .btn-danger {
+    background-color: #ff4d4d !important;
+}
+
+body[data-theme="light"] .btn-secondary,
+body[data-theme="light"] button {
+    color: #000 !important;
+}
+
+/* AI chat box light mode */
+body[data-theme="light"] #aiChatBox {
+    background: rgba(255,255,255,0.92) !important;
+    border: 1px solid #ccc !important;
+}
+
+body[data-theme="light"] #aiChatHeader {
+    background: #00bcd4 !important;
+    color: black !important;
+}
+
+body[data-theme="light"] #aiChatMessages .aiBotMsg {
+    background: #e8e8e8 !important;
+    color: #000 !important;
+}
+
+body[data-theme="light"] #aiChatMessages .aiUserMsg {
+    background: #00bcd4 !important;
+    color: #000 !important;
+}
+
+/* Page title "Your Tasks" */
+body[data-theme="light"] h2, 
+body[data-theme="light"] h3, 
+body[data-theme="light"] h4 {
+    color: #000 !important;
+}
+/* -----------------------------------------------------------
+   PLACEHOLDER COLORS FOR DARK & LIGHT MODE
+----------------------------------------------------------- */
+
+/* DARK MODE placeholders */
+body[data-theme="dark"] ::placeholder {
+    color: #888 !important;   /* light grey */
+    opacity: 1;
+}
+
+/* LIGHT MODE placeholders */
+body[data-theme="light"] ::placeholder {
+    color: #555 !important;   /* darker grey */
+    opacity: 1;
+}

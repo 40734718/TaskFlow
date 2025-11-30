@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-center mb-4">Login</h2>
+
+<form method="POST" class="mx-auto" style="max-width: 400px;">
+    <div class="mb-3">
+        <label>Username</label>
+        <input name="username" class="form-control bg-dark text-light border-secondary" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Password</label>
+        <input name="password" type="password" class="form-control bg-dark text-light border-secondary" required>
+    </div>
+
+    <button class="btn btn-primary w-100">Login</button>
+</form>
+
+<div class="text-center mt-3">
+    <a class="text-info" href="{{ url_for('register') }}">Create a new account</a>
+</div>
+
+{% endblock %}

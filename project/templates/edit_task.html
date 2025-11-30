@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="fw-bold mb-4">Edit Task</h2>
+
+<div class="card bg-secondary text-light">
+    <div class="card-body">
+        <form method="POST"
+              action="{{ url_for('update_task', task_id=task[0]) }}"
+              enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label>Title</label>
+                <input name="title" value="{{ task[1] }}" class="form-control bg-dark text-light" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Description</label>
+                <input name="description" value="{{ task[2] }}" class="form-control bg-dark text-light">
+            </div>
+
+            <div class="mb-3">
+                <label>Category</label>
+                <select name="category" class="form-select bg-dark text-light">
+                    <option {% if task[3]=='General' %}selected{% endif %}>General</option>
+                    <option {% if task[3]=='Work' %}selected{% endif %}>Work</option>
+                    <option {% if task[3]=='Study' %}selected{% endif %}>Study</option>
+                    <option {% if task[3]=='Personal' %}selected{% endif %}>Personal</option>
+                    <option {% if task[3]=='Shopping' %}selected{% endif %}>Shopping</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label>Priority</label>
+                <select name="priority" class="form-select bg-dark text-light">
+                    <option {% if task[4]=='High' %}selected{% endif %}>High</option>
+                    <option {% if task[4]=='Medium' %}selected{% endif %}>Medium</option>
+                    <option {% if task[4]=='Low' %}selected{% endif %}>Low</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label>Deadline</label>
+                <input type="date" name="deadline"
+                       value="{{ task[5] }}"
+                       class="form-control bg-dark text-light">
+            </div>
+
+            <div class="mb-3">
+                <label>Attachment</label>
+                {% if task[6] %}
+                    <p class="small mb-1">
+                        Current:
+                        <a href="{{ url_for('static', filename='uploads/' ~ task[6]) }}"
+                           class="link-info"
+                           target="_blank">
+                            View / Download
+                        </a>
+                    </p>
+                {% endif %}
+                <input type="file" name="attachment" class="form-control bg-dark text-light">
+                <p class="small text-muted mt-1">If you upload a new file, it will replace the existing attachment.</p>
+            </div>
+
+            <button class="btn btn-success w-100">Save Changes</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

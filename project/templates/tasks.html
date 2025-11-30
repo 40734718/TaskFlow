@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="fw-bold mb-4">Your Tasks</h2>
+
+<!-- SEARCH / FILTER / SORT FORM -->
+<form method="GET" action="{{ url_for('tasks') }}" class="mb-4">
+    <div class="row g-2">
+
+        <div class="col-md-4">
+            <input name="search"
+                   value="{{ search }}"
+                   placeholder="Search tasks..."
+                   class="form-control bg-dark text-light">
+        </div>
+
+        <div class="col-md-3">
+            <select name="category" class="form-select bg-dark text-light">
+                <option value="All"      {% if category_filter == 'All' %}selected{% endif %}>All</option>
+                <option value="General"  {% if category_filter == 'General' %}selected{% endif %}>General</option>
+                <option value="Work"     {% if category_filter == 'Work' %}selected{% endif %}>Work</option>
+                <option value="Study"    {% if category_filter == 'Study' %}selected{% endif %}>Study</option>
+                <option value="Personal" {% if category_filter == 'Personal' %}selected{% endif %}>Personal</option>
+                <option value="Shopping" {% if category_filter == 'Shopping' %}selected{% endif %}>Shopping</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <select name="sort" class="form-select bg-dark text-light">
+                <option value="none"     {% if sort_by == 'none' %}selected{% endif %}>Manual order</option>
+                <option value="deadline" {% if sort_by == 'deadline' %}selected{% endif %}>Deadline</option>
+                <option value="priority" {% if sort_by == 'priority' %}selected{% endif %}>Priority</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-info w-100">Apply</button>
+        </div>
+
+    </div>
+</form>
+
+
+<!-- ADD TASK FORM -->
+<div class="card bg-secondary text-light mb-4">
+    <div class="card-body">
+        <form method="POST"
+              action="{{ url_for('add_task') }}"
+              enctype="multipart/form-data">
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label>Title</label>
+                    <input name="title" class="form-control bg-dark text-light" required>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Category</label>
+                    <select name="category" class="form-select bg-dark text-light">
+                        <option value="General">General</option>
+                        <option value="Work">Work</option>
+                        <option value="Study">Study</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Shopping">Shopping</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Priority</label>
+                    <select name="priority" class="form-select bg-dark text-light">
+                        <option value="High">High</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Description</label>
+                    <input name="description" class="form-control bg-dark text-light">
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label>Deadline</label>
+                    <input type="date" name="deadline" class="form-control bg-dark text-light">
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label>Attachment</label>
+                    <input type="file" name="attachment" class="form-control bg-dark text-light">
+                </div>
+            </div>
+
+            <button class="btn btn-success w-100">Add Task</button>
+        </form>
+    </div>
+</div>
+
+
+<!-- PROGRESS BAR -->
+{% set total = tasks|length %}
+{% set completed = tasks|selectattr("3", "equalto", 1)|list|length %}
+{% set percent = (completed / total * 100) if total > 0 else 0 %}
+
+<div class="mb-4">
+    <h5 class="text-secondary">Progress: {{ completed }} / {{ total }}</h5>
+
+    <div class="progress" style="height: 20px; border-radius: 10px;">
+        <div class="progress-bar bg-success"
+             role="progressbar"
+             style="width: {{ percent }}%; transition: width 0.6s ease;">
+            {{ percent|round(0) }}%
+        </div>
+    </div>
+</div>
+
+
+<!-- TASK LIST -->
+{% if tasks %}
+    <p class="text-secondary small mb-2">Tip: drag tasks to reorder them.</p>
+
+    <div id="taskList" class="list-group">
+
+        {% for t in tasks %}
+        <div class="list-group-item bg-dark text-light border-secondary mb-2 task-item"
+             draggable="true"
+             data-task-id="{{ t[0] }}">
+
+            <div class="d-flex justify-content-between">
+
+                <div>
+                    <h5 class="{% if t[3] == 1 %}completed-task{% endif %}">
+                        {% if t[3] == 1 %}✔ {% endif %}
+                        {{ t[1] }}
+
+                        <span class="badge ms-2 priority-badge priority-{{ t[5]|lower }}">
+                            {{ t[5] }}
+                        </span>
+
+                        <span class="badge ms-1 bg-secondary">
+                            {{ t[4] }}
+                        </span>
+                    </h5>
+
+                    {% if t[2] %}
+                    <p class="text-secondary small mb-1">{{ t[2] }}</p>
+                    {% endif %}
+
+                    {% if t[6] %}
+                    <p class="small text-warning mb-1">Deadline: {{ t[6] }}</p>
+                    {% endif %}
+
+                    {% if t[7] %}
+                    <p class="small mb-0">
+                        📎 Attachment:
+                        <a href="{{ url_for('static', filename='uploads/' ~ t[7]) }}"
+                           class="link-info"
+                           target="_blank">
+                            View / Download
+                        </a>
+                    </p>
+                    {% endif %}
+                </div>
+
+                <div class="text-end">
+                    {% if t[3] == 0 %}
+                    <a href="{{ url_for('complete', task_id=t[0]) }}" 
+                       class="btn btn-sm btn-success mb-1">Complete</a>
+                    {% endif %}
+
+                    <a href="{{ url_for('edit_task', task_id=t[0]) }}" 
+                       class="btn btn-sm btn-info mb-1">Edit</a>
+
+                    <a href="{{ url_for('delete', task_id=t[0]) }}"
+                       class="btn btn-sm btn-danger mb-1"
+                       onclick="return confirm('Are you sure you want to delete this task?');">
+                        Delete
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+{% else %}
+    <p class="text-center text-secondary">No tasks found.</p>
+{% endif %}
+
+{% endblock %}

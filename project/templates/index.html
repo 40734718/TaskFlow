@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="text-center mt-5">
+    <h1 class="display-5 fw-bold">Welcome to TaskFlow</h1>
+    <p class="lead text-secondary">Organise your daily life, stay productive, and track your goals.</p>
+
+    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg mt-3">Get Started</a>
+    <br><br>
+    <a href="{{ url_for('login') }}" class="text-info">Already have an account? Login</a>
+</div>
+
+{% endblock %}
